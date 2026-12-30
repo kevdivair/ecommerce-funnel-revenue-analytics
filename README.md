@@ -34,6 +34,7 @@ Five pages in a dark theme: **Overview**, **Funnel**, **Root Cause**, **Retentio
 
 - `powerbi/EcommerceAnalytics.pbix`: standalone Power BI Desktop file with embedded data (summarised from the SQL views), ready to open without a local database connection.
 
+
 <img width="7870" height="4564" alt="EcommerceAnalytics-images-0" src="https://github.com/user-attachments/assets/db9d428c-9338-4fdc-bb99-785c5d3edcab" />
 <img width="7870" height="4564" alt="EcommerceAnalytics-images-1" src="https://github.com/user-attachments/assets/33b34eed-3c01-4139-a012-207d3db6290e" />
 <img width="7870" height="4564" alt="EcommerceAnalytics-images-2" src="https://github.com/user-attachments/assets/190c7596-0b5a-4e44-9123-ac1e9ef26488" />
@@ -43,13 +44,13 @@ Five pages in a dark theme: **Overview**, **Funnel**, **Root Cause**, **Retentio
 
 ## How to run
 1. `pip install -r requirements.txt`
-2. Optional, the CSVs are included: `python scripts/generate_data.py`
+2. Generate the simulated CSVs: `python scripts/generate_data.py`
 3. In DBeaver, connect to a PostgreSQL database.
 4. Run `sql/01_create_tables.sql` as a script. It drops and recreates the `ecommerce` schema.
 5. Import the CSVs in this order: users, products, orders, order_items, events.
 6. Run `sql/02` to `07` in order.
 7. Open the notebooks.
-8. Open the dashboard: follow `powerbi/powerbi_guide.md`.
+8. Open `powerbi/EcommerceAnalytics.pbix` in Power BI Desktop.
 
 ## Validation
 720 duplicate event rows are found and removed in `vw_events_clean`. Other checks: 0 issues.
